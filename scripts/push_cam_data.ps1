@@ -38,7 +38,7 @@ foreach ($c in $Cams) {
 }
 
 $payload = [ordered]@{
-  updated  = (DateTime.UtcNow.ToString("yyyy-MM-ddTHH:mm:ssZ"))
+  updated  = [datetime]::UtcNow.ToString("yyyy-MM-ddTHH:mm:ss") + "Z"
   source   = "arlo-cam-api on brick"
   cameras  = $cameras
 }
