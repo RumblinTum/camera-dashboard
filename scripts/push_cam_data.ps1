@@ -4,7 +4,9 @@ $ErrorActionPreference = "Stop"
 
 $Cams = @(
   @{ id = "back_porch_left";  name = "Back Porch Left";  serial = "A454297RD0A30" },
-  @{ id = "back_porch_right"; name = "Back Porch Right"; serial = "A4542976D1127" }
+  @{ id = "back_porch_right"; name = "Back Porch Right"; serial = "A4542976D1127" },
+  @{ id = "little_garage";    name = "Little Garage";    serial = "A815287HD022D" },   # FB1001B Pro 3, local via arlo-cam-api
+  @{ id = "big_garage";       name = "Big Garage";       serial = "A815277SD0862" }    # FB1001, local via arlo-cam-api
 )
 $Hosts = @("http://100.119.124.66:5000", "http://192.168.50.245:5000")  # tailscale arlo-base, then LAN brick
 
