@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Camera Dashboard — Arlo Ultras</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; background: #101418; color: #e6edf3; min-height: 100vh; }
+  header { padding: 20px 24px; border-bottom: 1px solid #21262d; display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; }
+  h1 { font-size: 18px; font-weight: 600; }
+  .sub { color: #8b949e; font-size: 13px; }
+  main { max-width: 900px; margin: 24px auto; padding: 0 16px; display: grid; gap: 16px; }
+  .banner { border-radius: 8px; padding: 10px 14px; font-size: 14px; display: none; }
+  .banner.warn { display: block; background: #3a2d12; border: 1px solid #9e6a03; color: #f0c000; }
+  .card { background: #161b22; border: 1px solid #21262d; border-radius: 10px; padding: 18px; }
+  .card h2 { font-size: 16px; margin-bottom: 4px; }
+  .card .serial { color: #8b949e; font-size: 12px; margin-bottom: 14px; }
+  .batrow { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+  .bar { flex: 1; height: 14px; background: #21262d; border-radius: 7px; overflow: hidden; }
+  .fill { height: 100%; border-radius: 7px; transition: width .5s; }
+  .pct { font-size: 22px; font-weight: 700; min-width: 64px; text-align: right; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; }
+  .stat { background: #0d1117; border-radius: 6px; padding: 8px 10px; }
+  .stat .k { color: #8b949e; font-size: 11px; text-transform: uppercase; letter-spacing: .05em; }
+  .stat .v { font-size: 15px; margin-top: 2px; }
+  .ok { color: #3fb950; } .warn-c { color: #d29922; } .bad { color: #f85149; }
+  footer { text-align: center; color: #484f58; font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>📷 Camera Dashboard</h1>
+  <span class="sub" id="updated">loading…</span>
+</header>
+<main>
+  <div class="banner warn" id="stale"></div>
+  <div id="cards"><p class="sub">Fetching latest status…</p></div>
+</main>
+<footer>Data: arlo-cam-api on brick, refreshed every 10 minutes. Page auto-refreshes every 60s.</footer>
+
+<script>
+const DATA_URL = "https://raw.githubusercontent.com/RumblinTum/camera-dashboard/main/cams.json";
+
+function batteryColor(p) { return p < 15 ? "#f85149" : p < 40 ? "#d29922" : "#3fb950"; }
+function esc(s) { return String(s ?? "—").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function stat(k, v, cls) {
+  return `<div class="stat"><div class="k">${esc(k)}</div><div class="v ${cls || ""}">${esc(v)}</div></div>`;
+}
+
+function render(d) {
+  const updated = new Date(d.updated);
+  const ageMin = (Date.now() - updated.getTime()) / 60000;
+  document.getElementById("updated").textContent = "updated " + updated.toLocaleString();
+
+  const stale = document.getElementById("stale");
+  if (ageMin > 30) {
+    stale.className = "banner warn";
+    stale.textContent = `⚠ Data is ${Math.round(ageMin)} min old — the logger on wolverine-1 may be offline.`;
+  } else { stale.className = "banner"; }
+
+  document.getElementById("cards").innerHTML = (d.cameras || []).map(c => {
+    const p = c.battery_percent ?? 0;
+    const charging = String(c.charging_state).toLowerCase() === "on";
+    const offlineMin = Math.round((c.offline_secs || 0) / 60);
+    return `<div class="card">
+      <h2>${esc(c.name)}</h2>
+      <div class="serial">${esc(c.serial)}</div>
+      <div class="batrow">
+        <div class="bar"><div class="fill" style="width:${Math.min(100, p)}%;background:${batteryColor(p)}"></div></div>
+        <span class="pct" style="color:${batteryColor(p)}">${p}%</span>
+      </div>
+      <div class="stats">
+        ${stat("Battery", c.critical ? "CRITICAL" : (charging ? "Charging" : "Discharging"), c.critical ? "bad" : (charging ? "ok" : "warn-c"))}
+        ${stat("Voltage", c.battery_voltage != null ? c.battery_voltage + " V" : "—")}
+        ${stat("Temp", c.temperature_c != null ? c.temperature_c + " °C" : "—")}
+        ${stat("Signal", c.signal != null ? c.signal + "/5" : "—")}
+        ${stat("Offline", offlineMin > 0 ? offlineMin + " min ago" : "online", offlineMin > 60 ? "warn-c" : "ok")}
+      </div>
+    </div>`;
+  }).join("") || '<p class="sub">No camera data.</p>';
+}
+
+async function refresh() {
+  try {
+    const r = await fetch(DATA_URL + "?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    render(await r.json());
+  } catch (e) {
+    document.getElementById("updated").textContent = "fetch failed: " + e.message;
+  }
+}
+
+refresh();
+setInterval(refresh, 60000);
+</script>
+</body>
+</html>
