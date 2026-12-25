@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T18:44:01Z",
+  "updated": "2026-12-25T18:54:02Z",
   "source": "arlo-cam-api on brick",
   "cameras": [
     {
@@ -23,12 +23,12 @@
       "battery_percent": 6,
       "critical": false,
       "battery_voltage": 3.599,
-      "charging_state": "On",
+      "charging_state": "Off",
       "charger_tech": "Regular",
       "temperature_c": 31,
       "signal": 5,
       "offline_secs": 426924,
-      "online_secs": 2790875
+      "online_secs": 2791458
     },
     {
       "id": "little_garage",
@@ -50,13 +50,13 @@
       "serial": "A815277SD0862",
       "battery_percent": 100,
       "critical": false,
-      "battery_voltage": 3.974,
+      "battery_voltage": 3.983,
       "charging_state": "On",
       "charger_tech": "ChargeOnly",
       "temperature_c": 25,
       "signal": 4,
       "offline_secs": 680,
-      "online_secs": 386845
+      "online_secs": 388664
     }
   ]
 }
