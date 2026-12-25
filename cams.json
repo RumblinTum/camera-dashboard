@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25T00:34:01Z",
+  "updated": "2026-12-25T00:44:02Z",
   "source": "arlo-cam-api on brick",
   "cameras": [
     {
@@ -28,7 +28,7 @@
       "temperature_c": 31,
       "signal": 5,
       "offline_secs": 426908,
-      "online_secs": 2725488
+      "online_secs": 2726007
     },
     {
       "id": "little_garage",
@@ -40,9 +40,9 @@
       "charging_state": "Off",
       "charger_tech": "ChargeOnly",
       "temperature_c": 23,
-      "signal": 4,
+      "signal": 3,
       "offline_secs": 39,
-      "online_secs": 667518
+      "online_secs": 669462
     },
     {
       "id": "big_garage",
@@ -56,7 +56,7 @@
       "temperature_c": 25,
       "signal": 4,
       "offline_secs": 680,
-      "online_secs": 321322
+      "online_secs": 323142
     }
   ]
 }
