@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T07:04:01Z",
+  "updated": "2026-12-27T07:14:01Z",
   "source": "arlo-cam-api on brick",
   "cameras": [
     {
@@ -28,7 +28,7 @@
       "temperature_c": 34,
       "signal": 5,
       "offline_secs": 426948,
-      "online_secs": 2921606
+      "online_secs": 2922249
     },
     {
       "id": "little_garage",
