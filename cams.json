@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T04:24:02Z",
+  "updated": "2026-12-28T04:34:02Z",
   "source": "arlo-cam-api on brick",
   "cameras": [
     {
@@ -20,15 +20,15 @@
       "id": "back_porch_right",
       "name": "Back Porch Right",
       "serial": "A4542976D1127",
-      "battery_percent": 6,
+      "battery_percent": 7,
       "critical": false,
-      "battery_voltage": 3.565,
-      "charging_state": "Off",
-      "charger_tech": "None",
+      "battery_voltage": 3.599,
+      "charging_state": "On",
+      "charger_tech": "Regular",
       "temperature_c": 34,
       "signal": 5,
       "offline_secs": 426973,
-      "online_secs": 2998313
+      "online_secs": 2998953
     },
     {
       "id": "little_garage",
@@ -42,7 +42,7 @@
       "temperature_c": 23,
       "signal": 4,
       "offline_secs": 39,
-      "online_secs": 940647
+      "online_secs": 942468
     },
     {
       "id": "big_garage",
